@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#000000"><title>ULTRON // PROTOTYPE 2</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./design.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topline"><a class="identity" href="https://github.com/ALT3RNATOR" target="_blank" rel="noopener noreferrer" aria-label="Ankit's Lab on GitHub"><svg class="sigil a-logo" viewBox="0 0 1000 830" role="img" aria-label="ULTRON A insignia"><defs><linearGradient id="aSweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff1825" stop-opacity="0"/><stop offset=".48" stop-color="#ff2631" stop-opacity=".8"/><stop offset=".56" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#ff1825" stop-opacity="0"/></linearGradient><clipPath id="aSilhouette"><path d="M118 830 420 52h157l109 288H521l-25-73-103 268 56 146H334l-56 149z"/><path d="M548 392h163l47 141h149l51 148H819l59 149H718l-58-149H503l-55-148h152z"/></clipPath></defs><path class="a-form" d="M118 830 420 52h157l109 288H521l-25-73-103 268 56 146H334l-56 149z"/><path class="a-form" d="M548 392h163l47 141h149l51 148H819l59 149H718l-58-149H503l-55-148h152z"/><rect class="a-scan" x="-150" y="0" width="150" height="830" fill="url(#aSweep)" clip-path="url(#aSilhouette)"/></svg><span class="identity-name">ANKIT'S LAB</span></a><div class="menu-wrap"><button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="top-menu"><i></i><i></i><i></i></button><nav id="top-menu" class="top-menu" aria-label="Main menu" hidden><button type="button" data-panel="settings">SETTINGS</button><button type="button" data-panel="about">ABOUT</button><a href="https://github.com/ALT3RNATOR/ULTRON" target="_blank" rel="noopener noreferrer">DOWNLOAD ↗</a></nav></div></header>
+    <aside class="monitor">
+      <h2>[ SYSTEM ]</h2><p class="eyebrow">REAL-TIME STATUS_</p>
+      <section class="metric system-metric"><div class="metric-heading"><span>CPU</span><strong id="cpu-value">--%</strong></div><p id="cpu-detail">PROCESSOR UTILIZATION</p><div class="meter"><i id="cpu-bar"></i></div><div class="dotmeter" id="cpu-dots" aria-hidden="true"></div></section>
+      <section class="metric system-metric"><div class="metric-heading"><span>GPU</span><strong id="gpu-value">--%</strong></div><p id="gpu-detail">GRAPHICS UTILIZATION</p><div class="meter"><i id="gpu-bar"></i></div><div class="dotmeter" id="gpu-dots" aria-hidden="true"></div></section>
+      <section class="metric system-metric"><div class="metric-heading"><span>RAM</span><strong id="ram-value">--%</strong></div><p id="ram-detail">-- / -- GB USED</p><div class="meter"><i id="ram-bar"></i></div><div class="dotmeter" id="ram-dots" aria-hidden="true"></div></section>
+      <div class="system-info"><h2>[ INFO ]</h2><p>SYSTEMS OPERATIONAL.<br>ALL MODULES ONLINE.<br><span>_</span></p></div>
+    </aside>
+    <section class="visual" aria-label="ULTRON fluid particle simulation"><iframe id="particle-field" src="/particle-field.html" title="Interactive ULTRON particle field" aria-hidden="true"></iframe></section>
+    <aside class="conversation">
+      <h2>[ CONVERSATION ]</h2><div class="messages" id="messages"><article class="message system-message"><header><b>&gt; ULTRON</b><time>SESSION</time></header><p>Systems online. Awaiting your instruction.</p></article></div>
+      <form id="chat-form" class="composer">
+        <div class="message-entry"><textarea id="chat-input" rows="1" placeholder="TYPE OR SPEAK_" aria-label="Message"></textarea><button class="send-message" type="submit" aria-label="Send message">↗</button></div>
+        <div class="conversation-controls">
+          <div class="voice-visual"><b id="voice-state">STANDBY</b><canvas class="wave" id="audio-particles" aria-label="Audio particle visualization"></canvas></div>
+          <div class="action-buttons">
+            <button id="mic" class="mic" type="button" aria-label="Start voice input" title="Start or stop voice input"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8"/></svg></button>
+            <button id="chat-end" class="conversation-action halt" type="button" aria-label="End chat and listen again" title="Halt this chat and listen again"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="8" height="8" rx="1"/></svg></button>
+            <button id="terminate" class="conversation-action power" type="button" aria-label="End conversation and shut down ULTRON" title="End conversation and shut down ULTRON"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9m-5.7-5.2a8 8 0 1 0 11.4 0"/></svg></button>
+          </div>
+        </div>
+      </form>
+      <p class="hint">ENTER TO TRANSMIT <span>HALT RESTARTS CHAT · POWER ENDS ULTRON</span></p>
+    </aside>
+    <div id="panel-backdrop" class="panel-backdrop" hidden></div>
+    <section id="settings-panel" class="settings-panel" role="dialog" aria-modal="true" aria-labelledby="panel-title" hidden>
+      <header class="panel-header"><div><span class="panel-kicker">[ CONTROL ]</span><h2 id="panel-title">SETTINGS</h2></div><button class="panel-close" type="button" aria-label="Close settings">×</button></header>
+      <div class="panel-content">
+        <section class="panel-section" id="settings-content">
+          <h3>VOICE MODEL</h3><p class="panel-copy">Choose the Kokoro voice and tune ULTRON's sound.</p>
+          <form id="voice-settings-form">
+            <label class="field-label" for="voice-model">VOICE</label><select id="voice-model" name="voice"><option value="am_onyx">ONYX · MALE</option><option value="am_adam">ADAM · MALE</option><option value="am_michael">MICHAEL · MALE</option><option value="af_heart">HEART · FEMALE</option><option value="af_bella">BELLA · FEMALE</option><option value="af_nicole">NICOLE · FEMALE</option><option value="af_sarah">SARAH · FEMALE</option></select>
+            <label class="range-field"><span>SPEECH SPEED <output id="speed-value"></output></span><input name="speed" type="range" min="0.7" max="1.5" step="0.05"></label>
+            <label class="range-field"><span>PITCH <output id="pitch-value"></output></span><input name="pitch" type="range" min="-6" max="6" step="0.5"></label>
+            <label class="range-field"><span>METALLIC TONE <output id="metallic-value"></output></span><input name="metallic" type="range" min="0" max="2" step="0.1"></label>
+            <label class="range-field"><span>MODULATION DEPTH <output id="mod-depth-value"></output></span><input name="modulation_depth" type="range" min="0" max="0.5" step="0.01"></label>
+            <label class="range-field"><span>MODULATION RATE <output id="mod-rate-value"></output></span><input name="modulation_rate" type="range" min="5" max="60" step="1"></label>
+            <label class="range-field"><span>SATURATION <output id="saturation-value"></output></span><input name="saturation" type="range" min="1" max="4" step="0.1"></label>
+            <label class="range-field"><span>BRIGHTNESS <output id="brightness-value"></output></span><input name="brightness" type="range" min="3000" max="12000" step="250"></label>
+            <label class="range-field"><span>OUTPUT LEVEL <output id="output-level-value"></output></span><input name="output_level" type="range" min="0.3" max="1" step="0.05"></label>
+            <button class="panel-submit" type="submit">SAVE VOICE SETTINGS</button><p id="voice-settings-status" class="form-status" aria-live="polite"></p>
+          </form>
+        </section>
+        <section class="panel-section api-section" id="api-content">
+          <h3>GEMINI API</h3><p class="panel-copy">The key is stored in this machine's local <code>.env</code> file and is never shown again.</p>
+          <form id="api-key-form"><label class="field-label" for="api-key">API KEY</label><input id="api-key" name="api_key" type="password" autocomplete="new-password" placeholder="Paste Gemini API key" required minlength="10"><button class="panel-submit" type="submit">SAVE API KEY</button><p id="api-key-status" class="form-status" aria-live="polite"></p></form>
+        </section>
+        <section class="panel-section about-content" id="about-content" hidden><h3>ABOUT ULTRON</h3><p>ULTRON is a local-first AI voice assistant dashboard. It pairs Gemini conversation with Kokoro speech, live system telemetry, and an interactive particle field.</p><p>Built in Ankit's Lab.</p></section>
+      </div>
+    </section>
+    <footer><span>LOCAL INTELLIGENCE SYSTEM</span><span>GEMINI <i>×</i> KOKORO</span><span>SECURE LOCAL SESSION</span></footer>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
+

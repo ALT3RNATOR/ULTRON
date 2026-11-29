@@ -1,0 +1,180 @@
+/* Composition tuned to the supplied ULTRON reference. */
+.shell{background:#000}
+.topline{top:4.3%;left:3.3%;right:3.3%;height:38px;align-items:center;justify-content:space-between}
+.sigil{width:48px;height:48px;fill:#eee;filter:drop-shadow(0 0 6px #fff5)}
+.slashes{display:flex;gap:8px;align-items:center;margin-right:1.3%}
+.slashes i{display:block;width:4px;height:21px;background:#ff1620;transform:skew(-27deg)}
+.slashes i:last-child{background:#eee}
+.terminate{margin-left:auto;margin-right:28px;padding:5px 0;color:#ff2631;background:transparent;border:0;border-bottom:1px solid #85121a;font:inherit;font-size:10px;letter-spacing:.14em;cursor:pointer;text-transform:uppercase;transition:color .2s,border-color .2s}
+.terminate:hover{color:#fff;border-color:#ff1823}
+.terminate:disabled{opacity:.5;cursor:wait}
+.monitor{top:18%;left:3.35%;bottom:19%;width:20%;max-width:360px}
+.conversation{top:23%;right:3.35%;bottom:23%;width:18.5%;max-width:370px}
+.visual{inset:0;z-index:1;overflow:visible}
+.visual:after{display:none}
+#particle-field{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;background:#000}
+.messages{padding:20px 0;scrollbar-width:none}
+.metric{margin-bottom:27px}
+.metric>div:first-child span{font-size:14px}
+.metric strong{font-size:15px}
+.metric p{font-size:10px}
+.meter{display:none}
+.metric canvas{height:33px;margin-top:11px}
+.dotmeter{display:flex;align-items:center;gap:5px;margin-top:17px}
+.dotmeter i{width:8px;height:8px;border-radius:50%;background:#eee;opacity:.9}
+.dotmeter i.lit{background:#ff161f;box-shadow:0 0 5px #f11}
+.system-info{margin-top:45px}
+.system-info p{font-size:11px;line-height:1.8}
+.dock{bottom:7.5%;gap:36px}
+.mic{width:76px;height:76px;border-color:#ff1b29;background:#000;box-shadow:0 0 20px #f1122430}
+.mic svg{width:27px;height:32px;stroke-width:1.25}
+.wave{display:block;width:360px;height:52px;overflow:visible}
+.voice-label{min-width:170px}
+.voice-label b{font-size:15px;color:#eee;letter-spacing:.14em}
+.voice-label b:before{content:'[ ';color:var(--red)}
+.voice-label b:after{content:' ]';color:var(--red)}
+.voice-label span{display:none}
+footer{display:none}
+@media(max-width:1100px){.monitor{width:22%;left:2.5%}.conversation{width:22%;right:2.5%}.visual{inset:0}.dock{gap:20px}.wave{width:230px}}
+@media(max-width:650px){.shell{min-height:900px}.topline{top:12px;left:6%;right:6%}.sigil{width:34px;height:34px}.terminate{font-size:8px;margin-right:12px}.monitor{top:11%;left:6%;width:42%;bottom:auto}.monitor .metric{margin-bottom:15px}.eyebrow{margin-bottom:18px}.system-info,.hardware{display:none}.conversation{top:49%;left:6%;right:6%;width:auto;bottom:17%}.visual{inset:0 0 47%;opacity:.92}.dock{bottom:5%;gap:12px}.mic{width:52px;height:52px}.wave{width:125px;height:40px}.voice-label{min-width:92px}.voice-label b{font-size:10px}}
+
+/* Conversation controls live together in the dialogue panel. */
+.conversation{top:8%;right:3.35%;bottom:9%;width:30%;max-width:520px;display:flex;flex-direction:column}
+.conversation h2{flex:none}
+.messages{flex:1;min-height:80px}
+.composer{position:relative;inset:auto;display:block;flex:none}
+.message-entry{display:flex;align-items:center;gap:10px;border-top:1px solid #272727;padding-top:12px}
+.message-entry textarea{flex:1;min-height:38px;max-height:100px;padding:10px 0;background:transparent;border:0;color:#eee;resize:none;outline:none;font:inherit;font-size:11px;letter-spacing:.1em}
+.send-message{width:34px;height:34px;border:1px solid #5a1118;border-radius:50%;background:#080808;color:#ff2631;font-size:20px;cursor:pointer}
+.conversation-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}
+.voice-visual{min-width:0;flex:1;display:flex;align-items:center;gap:10px}
+.voice-visual b{flex:none;font-size:9px;font-weight:400;letter-spacing:.12em;color:#aaa}
+.voice-visual b:before{content:'[ ';color:#ff1620}.voice-visual b:after{content:' ]';color:#ff1620}
+.wave{display:block;width:min(150px,100%);height:36px;overflow:visible}
+.action-buttons{display:flex;align-items:center;gap:8px}
+.mic,.conversation-action{display:grid;place-items:center;flex:none;width:42px;height:42px;border:1px solid #333;border-radius:50%;background:#070707;color:#ddd;cursor:pointer;transition:.2s}
+.mic{border-color:#ff1b29;color:#ff2631;box-shadow:0 0 16px #f1122420}
+.mic svg,.conversation-action svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.mic.active{background:#ff1823;color:#000;box-shadow:0 0 20px #ff182380}
+.conversation-action:hover{border-color:#ff1823;color:#ff2631}
+.conversation-action:disabled,.mic:disabled{opacity:.35;cursor:wait}
+.hint{margin:8px 0 0;font-size:8px;letter-spacing:.12em;color:#5c5c5c}
+.hint span{display:block;margin-top:4px;color:#454545}
+@media(max-width:1100px){.conversation{top:8%;right:2.5%;bottom:8%;width:30%}.wave{width:100px}}
+@media(max-width:650px){.conversation{top:49%;left:6%;right:6%;bottom:5%;width:auto}.conversation-controls{gap:8px}.voice-visual{gap:5px}.voice-visual b{font-size:8px}.wave{width:75px;height:32px}.action-buttons{gap:6px}.mic,.conversation-action{width:38px;height:38px}.message-entry textarea{font-size:10px}}
+
+/* ULTRON insignia and a single, consistent system readout. */
+.sigil.a-mark{width:50px;height:50px;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px #fff7);animation:a-mark-pulse 3.4s ease-in-out infinite}
+.a-outline{stroke:#f3f3f3;stroke-width:2.4;stroke-dasharray:150;stroke-dashoffset:150;animation:a-draw 1.6s cubic-bezier(.2,.7,.15,1) forwards}
+.a-core{stroke:#ff1b27;stroke-width:2.6;stroke-dasharray:36;stroke-dashoffset:36;filter:drop-shadow(0 0 5px #ff142a);animation:a-draw .7s 1.2s ease forwards}
+.a-orbit{fill:#fff;stroke:#ff1825;stroke-width:1;filter:drop-shadow(0 0 4px #ff1825)}
+@keyframes a-draw{to{stroke-dashoffset:0}}
+@keyframes a-mark-pulse{50%{filter:drop-shadow(0 0 11px #ff182580)}}
+.monitor{top:19%;left:3.35%;bottom:auto;width:19%;max-width:330px}
+.metric.system-metric{margin:0;max-width:290px;padding:0 0 17px;border-bottom:1px solid #242424}
+.metric-heading{display:flex;align-items:baseline;justify-content:space-between}
+.metric-heading span{font-size:12px;letter-spacing:.12em;color:#eee}
+.metric-heading strong{font-size:18px;color:#ff1823}
+.system-metric p{margin:8px 0 13px;font-size:10px;letter-spacing:.08em;color:#858585}
+.system-metric .meter{display:block;height:2px;background:#292929}
+.system-metric .meter i{display:block;height:100%;background:#ff1823;box-shadow:0 0 8px #ff1823;transition:width .6s ease}
+.system-metric .dotmeter{gap:5px;margin-top:12px}
+.system-metric .dotmeter i{width:5px;height:5px;opacity:.45;background:#eee}
+.system-metric .dotmeter i.lit{opacity:1;background:#ff1b27;box-shadow:0 0 6px #f11}
+.system-info{margin-top:36px}
+@media(max-width:1100px){.monitor{top:18%;left:2.5%;width:21%}}
+@media(max-width:650px){.monitor{top:11%;left:6%;width:42%}.metric.system-metric{max-width:100%}.system-info{display:none}}
+
+/* Animated ULTRON identity with a compact lab name reveal. */
+.identity{display:flex;align-items:center;width:max-content;cursor:pointer;outline:none;color:inherit;text-decoration:none}
+.sigil.a-mark{flex:none;filter:drop-shadow(0 0 6px #fff5)}
+.a-ring{fill:none;stroke:#777;stroke-width:.8;stroke-dasharray:2 4;transform-origin:32px 32px;animation:a-ring-spin 18s linear infinite}
+@keyframes a-ring-spin{to{transform:rotate(360deg)}}
+.identity-name{display:block;max-width:0;margin-left:0;overflow:hidden;opacity:0;transform:translateX(-7px);white-space:nowrap;border-bottom:1px solid #8b141c;padding:0 0 4px;color:#f2f2f2;font-size:10px;letter-spacing:.2em;text-shadow:0 0 8px #ff182550;transition:max-width .45s ease,margin .3s ease,opacity .3s ease,transform .45s ease}
+.identity:hover .identity-name,.identity:focus-visible .identity-name{max-width:140px;margin-left:12px;opacity:1;transform:translateX(0)}
+.identity:focus-visible .a-outline{stroke:#ff424b}
+.metric.system-metric{margin:0 0 18px;padding:0 0 12px;max-width:290px}
+.system-metric p{min-height:12px;margin:7px 0 10px}
+.system-info{margin-top:26px}
+@media(max-width:650px){.metric.system-metric{margin-bottom:14px;padding-bottom:9px}.identity-name{font-size:9px}}
+
+/* Reactor insignia: the lab tag reveals while the core accelerates on hover. */
+.sigil.reactor-mark{width:50px;height:50px;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px #fff5)}
+.reactor-orbit{fill:none;transform-origin:32px 32px;transition:stroke .3s ease,filter .3s ease}
+.reactor-outer{stroke:#d8d8d8;stroke-width:.85;stroke-dasharray:2 4;animation:reactor-revolve 16s linear infinite}
+.reactor-inner{stroke:#7e1119;stroke-width:.8;stroke-dasharray:1 5;animation:reactor-revolve 11s linear infinite reverse}
+.reactor-frame{stroke:#aaa;stroke-width:1.2;transition:stroke .3s ease}
+.reactor-glyph{stroke:#f1f1f1;stroke-width:2.2;transition:stroke .3s ease,filter .3s ease}
+.reactor-energy{stroke:#ff1b27;stroke-width:1.4;filter:drop-shadow(0 0 4px #ff142a);transition:opacity .3s ease}
+.reactor-core{fill:#ff1b27;filter:drop-shadow(0 0 5px #ff142a);transform-origin:32px 36px;transition:filter .3s ease}
+.reactor-beacon{fill:#fff;filter:drop-shadow(0 0 3px #ff1825);transform-origin:32px 32px;animation:reactor-revolve 4s linear infinite}
+@keyframes reactor-revolve{to{transform:rotate(360deg)}}
+@keyframes reactor-pulse{to{transform:scale(1.45);filter:drop-shadow(0 0 9px #ff142a)}}
+.identity:hover .reactor-outer,.identity:focus-visible .reactor-outer{stroke:#ff2631;filter:drop-shadow(0 0 4px #ff1825);animation-duration:2.6s}
+.identity:hover .reactor-inner,.identity:focus-visible .reactor-inner{stroke:#ff2631;animation-duration:1.8s}
+.identity:hover .reactor-glyph,.identity:focus-visible .reactor-glyph{stroke:#ff3039;filter:drop-shadow(0 0 5px #ff1825)}
+.identity:hover .reactor-energy,.identity:focus-visible .reactor-energy{opacity:0}
+.identity:hover .reactor-core,.identity:focus-visible .reactor-core{animation:reactor-pulse .45s ease-in-out infinite alternate}
+
+/* Compass flare recast as the ULTRON A. */
+.sigil.a-logo{width:50px;height:50px;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px #fff7)}
+.a-flare{stroke:#ff1825;stroke-width:1.1;opacity:.55;stroke-dasharray:3 4;transform-origin:32px 32px;animation:a-flare-spin 18s linear infinite}
+.a-outline{stroke:#f5f5f5;stroke-width:2.3;stroke-dasharray:125;stroke-dashoffset:125;animation:a-trace 1.35s cubic-bezier(.2,.7,.15,1) forwards}
+.a-energy{stroke:#ff202b;stroke-width:2.6;stroke-dasharray:30;stroke-dashoffset:30;filter:drop-shadow(0 0 5px #ff142a);animation:a-trace .7s .8s ease forwards}
+.a-spark{fill:#fff;stroke:#ff1825;stroke-width:1;filter:drop-shadow(0 0 5px #ff1825);transform-origin:32px 32px;animation:a-spark-pulse 1.8s ease-in-out infinite}
+.a-tracer{fill:#fff;stroke:#ff1825;stroke-width:1;filter:drop-shadow(0 0 4px #ff1825)}
+@keyframes a-trace{to{stroke-dashoffset:0}}
+@keyframes a-flare-spin{to{transform:rotate(360deg)}}
+@keyframes a-spark-pulse{50%{transform:scale(.65);filter:drop-shadow(0 0 9px #ff1825)}}
+.identity:hover .a-flare,.identity:focus-visible .a-flare{opacity:1;animation-duration:3s;filter:drop-shadow(0 0 5px #ff1825)}
+.identity:hover .a-spark,.identity:focus-visible .a-spark{animation-duration:.55s}
+.identity:hover .a-outline,.identity:focus-visible .a-outline{stroke:#fff;filter:drop-shadow(0 0 5px #fff)}
+.identity:hover .a-energy,.identity:focus-visible .a-energy{stroke:#ff1825;filter:drop-shadow(0 0 9px #ff1825)}
+
+/* Exact angular A silhouette from the supplied reference, finished in ULTRON red/white. */
+.sigil.a-logo{width:54px;height:50px;overflow:visible;filter:drop-shadow(0 0 5px #fff6);transition:filter .35s ease,transform .35s ease}
+.a-form{fill:#f4f4f4;transition:fill .35s ease,filter .35s ease}
+.a-scan{opacity:.28;animation:a-sweep 4.2s cubic-bezier(.4,0,.6,1) infinite}
+@keyframes a-sweep{from{transform:translateX(0)}to{transform:translateX(1150px)}}
+.identity:hover .a-logo,.identity:focus-visible .a-logo{transform:scale(1.06);filter:drop-shadow(0 0 9px #ff202b)}
+.identity:hover .a-form,.identity:focus-visible .a-form{fill:#fff;filter:drop-shadow(0 0 4px #ff2631)}
+.identity:hover .a-scan,.identity:focus-visible .a-scan{opacity:.7;animation-duration:1.4s}
+
+/* Top-right menu and local settings drawer. */
+.menu-wrap{position:relative;z-index:10;margin-right:1.3%}
+.menu-toggle{display:flex;width:40px;height:40px;padding:10px 8px;flex-direction:column;justify-content:center;gap:5px;border:1px solid transparent;background:transparent;cursor:pointer}
+.menu-toggle:hover,.menu-toggle[aria-expanded="true"]{border-color:#491015;background:#080304}
+.menu-toggle i{display:block;width:20px;height:2px;background:#f3f3f3;transition:transform .2s,background .2s}
+.menu-toggle i:nth-child(2){width:14px;margin-left:auto;background:#ff1823}
+.menu-toggle[aria-expanded="true"] i:first-child{transform:translateY(7px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] i:nth-child(2){opacity:0}
+.menu-toggle[aria-expanded="true"] i:last-child{transform:translateY(-7px) rotate(-45deg)}
+.top-menu{position:absolute;top:45px;right:0;width:190px;padding:7px;border:1px solid #471016;background:#050505;box-shadow:0 16px 50px #000c}
+.top-menu[hidden],.settings-panel[hidden],.panel-backdrop[hidden]{display:none}
+.top-menu button,.top-menu a{display:block;width:100%;padding:13px 12px;border:0;background:transparent;color:#ddd;text-align:left;text-decoration:none;font:inherit;font-size:10px;letter-spacing:.16em;cursor:pointer}
+.top-menu button:hover,.top-menu a:hover{background:#150508;color:#ff3540}
+.panel-backdrop{position:fixed;inset:0;z-index:20;background:#0009;backdrop-filter:blur(2px)}
+.settings-panel{position:fixed;z-index:21;top:0;right:0;width:min(430px,94vw);height:100dvh;border-left:1px solid #4c1016;background:#050505;box-shadow:-18px 0 60px #000b;color:#eee;display:flex;flex-direction:column;animation:panel-in .24s ease-out}
+@keyframes panel-in{from{transform:translateX(20px);opacity:.5}to{transform:translateX(0);opacity:1}}
+.panel-header{display:flex;flex:none;align-items:center;justify-content:space-between;padding:26px 25px 20px;border-bottom:1px solid #282828}
+.panel-kicker{color:#ff1823;font-size:9px;letter-spacing:.2em}
+.panel-header h2{margin:6px 0 0;color:#eee;font-size:17px;font-weight:400;letter-spacing:.16em}
+.panel-close{width:34px;height:34px;border:1px solid #343434;background:#080808;color:#ddd;font-size:25px;cursor:pointer}
+.panel-close:hover{border-color:#ff1823;color:#ff3440}
+.panel-content{overflow:auto;padding:22px 25px 30px;scrollbar-width:thin;scrollbar-color:#58121a #090909}
+.panel-section{padding:0 0 22px;margin:0 0 22px;border-bottom:1px solid #272727}
+.panel-section h3{margin:0 0 8px;color:#ff2631;font-size:11px;font-weight:400;letter-spacing:.16em}
+.panel-copy,.about-content p{margin:0 0 16px;color:#888;font-size:10px;line-height:1.8;letter-spacing:.04em}
+.panel-copy code{color:#ddd}
+.field-label,.range-field>span{display:flex;justify-content:space-between;margin:15px 0 7px;color:#bbb;font-size:9px;letter-spacing:.1em}
+.range-field output{color:#ff3440}
+.panel-section select,.panel-section input[type="password"]{width:100%;height:38px;padding:0 10px;border:1px solid #333;border-radius:0;background:#090909;color:#eee;font:inherit;font-size:10px;letter-spacing:.08em}
+.panel-section input[type="range"]{width:100%;height:15px;margin:0;accent-color:#ff1823;cursor:pointer}
+.panel-submit{width:100%;min-height:38px;margin-top:14px;border:1px solid #7a151d;background:#100306;color:#ff3943;font:inherit;font-size:9px;letter-spacing:.14em;cursor:pointer}
+.panel-submit:hover{background:#29070b;color:#fff}
+.panel-submit:disabled{opacity:.5;cursor:wait}
+.form-status{min-height:14px;margin:8px 0 0;color:#999;font-size:9px;letter-spacing:.04em}
+.form-status.success{color:#a8d9b0}.form-status.error{color:#ff626b}
+.about-content{border:0}.about-content p{margin-top:14px}
+@media(max-width:650px){.topline{right:5%}.menu-wrap{margin-right:0}.top-menu{right:0}.settings-panel{width:100vw}.panel-header{padding:20px 20px 16px}.panel-content{padding:18px 20px 24px}}
+

@@ -1,0 +1,16 @@
+--extra-index-url https://download.pytorch.org/whl/cu128
+google-genai
+kokoro
+torch==2.11.0+cu128
+librosa
+numpy
+scipy
+sounddevice
+SpeechRecognition
+python-dotenv
+soundfile
+fastapi
+uvicorn[standard]
+psutil
+pynvml
+
