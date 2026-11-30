@@ -13,7 +13,7 @@ A local-first AI voice assistant dashboard combining Gemini chat, Kokoro speech,
 - Interactive particle simulation that responds to pointer movement and speech.
 - Local API key and voice configuration storage in `.env`.
 
-## Requirements
+## Requirementshdfgjfgdjf
 
 - Windows 10 or 11
 - Python 3.11 or newer
